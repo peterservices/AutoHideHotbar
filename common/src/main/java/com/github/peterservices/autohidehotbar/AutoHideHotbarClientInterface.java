@@ -6,7 +6,7 @@ import eu.midnightdust.lib.config.MidnightConfig;
 
 public interface AutoHideHotbarClientInterface {
     static void initClient() {
-        MidnightConfig.init("autohidehotbar", AutoHideHotbarConfig.class);
+        MidnightConfig.register("autohidehotbar", AutoHideHotbarConfig.class);
         HotbarStateTracker.init();
         ClientTickEvent.CLIENT_POST.register(StatChangeTracker::tick);
     }
