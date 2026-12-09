@@ -1,5 +1,3 @@
-modLoader = "javafml"
-loaderVersion = "${loader_range}"
 issueTrackerURL = "${issue_tracker}"
 license = "${license}"
 
