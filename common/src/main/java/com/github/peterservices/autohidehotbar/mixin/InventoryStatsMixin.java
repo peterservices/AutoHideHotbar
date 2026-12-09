@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryStatsMixin {
     @Inject(method = "extractRenderState*", at = @At("TAIL"))
-    private void renderStats(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void renderStats(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!AutoHideHotbarConfig.showCustomStatsDisplay) {
             return;
         }

@@ -9,14 +9,14 @@ public final class AutoHideHotbarClient implements AutoHideHotbarClientInterface
     public void onInitializeClient() {
         AutoHideHotbarClientInterface.initClient();
 
-        HudElementRegistry.replaceElement(VanillaHudElements.HELD_ITEM_TOOLTIP, (original) -> (ctx, tick) -> {
+        HudElementRegistry.replaceElement(VanillaHudElements.HELD_ITEM_TOOLTIP, (original) -> (ctx) -> {
             if (AutoHideHotbarConfig.showHeldItemTooltips) {
-                original.extractRenderState(ctx, tick);
+                original.extractRenderState(ctx);
             }
         });
-        HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, (original) -> (ctx, tick) -> {
+        HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, (original) -> (ctx) -> {
             if (HotbarStateTracker.isHotbarActive() || AutoHideHotbarConfig.hotbarInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.HIDE) {
-                original.extractRenderState(ctx, tick);
+                original.extractRenderState(ctx);
             }
         });
     }
