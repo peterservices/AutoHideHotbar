@@ -8,6 +8,7 @@ displayName = "${display_name}"
 authors = "${author}, ${credits}"
 description = "${description}"
 modUrl = "${source}"
+iconFile = "assets/autohidehotbar/icon.png"
 logoFile = "assets/autohidehotbar/icon.png"
 
 [[dependencies.autohidehotbar]]
