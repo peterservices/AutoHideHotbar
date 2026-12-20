@@ -33,11 +33,10 @@ Available on [Modrinth](https://modrinth.com/project/autohidehotbar), [CurseForg
 Or you can download the latest [development build](https://github.com/peterservices/AutoHideHotbar/actions/workflows/build.yml).
 
 ### **Fabric Dependencies**
-* [Architectury API](https://modrinth.com/mod/architectury-api)
 * [Fabric API](https://modrinth.com/mod/fabric-api)
 
 ### **NeoForge Dependencies**
-* [Architectury API](https://modrinth.com/mod/architectury-api)
+* None
 
 ---
 
