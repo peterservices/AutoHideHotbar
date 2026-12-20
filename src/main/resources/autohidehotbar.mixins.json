@@ -10,7 +10,8 @@
     "HudExtractorMixin",
     "InventoryStatsMixin",
     "JumpableVehicleBarMixin",
-    "LocatorBarMixin"
+    "LocatorBarMixin",
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1
