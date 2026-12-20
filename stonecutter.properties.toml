@@ -1,0 +1,73 @@
+# See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
+mod.id = "autohidehotbar"
+mod.name = "Auto-Hide Hotbar"
+mod.description = "Automatic HUD dimming and hiding when not in use"
+mod.group = "io.github.peterservices"
+mod.version = "4.0.0"
+
+mod.license = "MIT"
+mod.author = "Ticataco"
+mod.credits = "AlphaYT (Original Creator)"
+mod.source = "https://github.com/peterservices/AutoHideHotbar"
+mod.issues = "https://github.com/peterservices/AutoHideHotbar/issues"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+
+["26.1.2"]
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+
+[fabric."26.1.2"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "~26.1"
+deps.fabric_api = "0.155.5+26.1.2"
+deps.midnightlib = "1.10.1+26.1"
+
+[neoforge."26.1.2"]
+mod.mc_compat = "[26.1, 26.2)"
+deps.neo_loader = "26.1.2.130"
+deps.midnightlib = "1.10.1+26.1"
+
+
+["26.2"]
+mod.mc_releases = ["26.2"]
+
+[fabric."26.2"]
+mod.mc_compat = "~26.2"
+deps.fabric_api = "0.161.2+26.2"
+deps.midnightlib = "1.10.1+26.2"
+
+[neoforge."26.2"]
+mod.mc_compat = "[26.2, 26.3)"
+deps.neo_loader = "26.2.0.95"
+deps.midnightlib = "1.10.1+26.2"
+
+
+["26.3"]
+mod.mc_releases = ["26.3"]
+
+[fabric."26.3"]
+mod.mc_compat = "~26.3"
+deps.fabric_api = "0.170.0+26.3"
+deps.midnightlib = "1.10.1+26.3"
+
+[neoforge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.neo_loader = "26.3.0.119"
+deps.midnightlib = "1.10.1+26.3"
+
+
+["26.4.1"]
+mod.mc_releases = ["26.4", "26.4.1"]
+
+[fabric."26.4.1"]
+mod.mc_compat = "~26.4"
+deps.fabric_api = "0.170.0+26.4.1"
+deps.midnightlib = "1.10.1+26.4"
+
+[neoforge."26.4.1"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.1.3-beta"
+deps.midnightlib = "1.10.1+26.4"

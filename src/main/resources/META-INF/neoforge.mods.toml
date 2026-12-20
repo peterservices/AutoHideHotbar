@@ -1,10 +1,10 @@
-issueTrackerURL = "${issue_tracker}"
+issueTrackerURL = "${issues}"
 license = "${license}"
 
 [[mods]]
 modId = "autohidehotbar"
 version = "${version}"
-displayName = "${display_name}"
+displayName = "${name}"
 authors = "${author}, ${credits}"
 description = "${description}"
 modUrl = "${source}"
@@ -14,27 +14,20 @@ logoFile = "assets/autohidehotbar/icon.png"
 [[dependencies.autohidehotbar]]
 modId = "neoforge"
 type = "required"
-versionRange = "${neoforge_range}"
+versionRange = "${loader}"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.autohidehotbar]]
 modId = "minecraft"
 type = "required"
-versionRange = "${minecraft_range}"
+versionRange = "${minecraft}"
 ordering = "NONE"
-side = "CLIENT"
-
-[[dependencies.autohidehotbar]]
-modId = "architectury"
-type = "required"
-versionRange = "${architectury_range}"
-ordering = "AFTER"
 side = "CLIENT"
 
 [mc-publish]
 dependencies=[
-    "midnightlib@${midnightlib_neoforge_version}(embedded){modrinth:codAaoxh}{curseforge:488090}",
+    "midnightlib@${midnightlib}-neoforge(embedded){modrinth:codAaoxh}{curseforge:488090}",
     "architectury(required){modrinth:lhGA9TYQ}{curseforge:419699}"
 ]
 
