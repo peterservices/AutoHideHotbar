@@ -7,7 +7,7 @@
     "ContextualBarMixin",
     "ExperienceBarMixin",
     "HandledScreenAccessor",
-    "HudExtractorMixin",
+    "HudMixin",
     "InventoryStatsMixin",
     "JumpableVehicleBarMixin",
     "LocatorBarMixin",

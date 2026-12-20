@@ -4,6 +4,7 @@ import io.github.peterservices.autohidehotbar.config.AutoHideHotbarConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.Item;
+
 import java.util.Arrays;
 
 public class HotbarStateTracker {
@@ -12,14 +13,15 @@ public class HotbarStateTracker {
     private static Item[] lastHotbarItems = new Item[9];
 
     public static void tick(Minecraft client) {
-        if (client.player != null) {
-            int current = client.player.getInventory().getSelectedSlot();
+        LocalPlayer player = client.player;
+        if (player != null) {
+            int current = player.getInventory().getSelectedSlot();
             if (current != lastSlot) {
                 lastSlot = current;
                 lastChangeTime = System.currentTimeMillis();
             }
 
-            Item[] hotbarItems = getHotbarItems(client.player);
+            Item[] hotbarItems = getHotbarItems(player);
             if (!Arrays.equals(hotbarItems, lastHotbarItems)) {
                 lastHotbarItems = hotbarItems;
                 lastChangeTime = System.currentTimeMillis();

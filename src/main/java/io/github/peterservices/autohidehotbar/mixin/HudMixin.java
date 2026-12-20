@@ -1,5 +1,6 @@
 package io.github.peterservices.autohidehotbar.mixin;
 
+//~ renderer_classes_26_1
 import io.github.peterservices.autohidehotbar.HotbarStateTracker;
 import io.github.peterservices.autohidehotbar.MixinHelpers;
 import io.github.peterservices.autohidehotbar.StatChangeTracker;
@@ -23,7 +24,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.List;
 
 @Mixin(Hud.class)
-public abstract class HudExtractorMixin {
+//~ !renderer_classes_26_1
+public abstract class HudMixin {
     @Shadow
     @Final
     private static Identifier HOTBAR_SPRITE;
@@ -82,76 +84,18 @@ public abstract class HudExtractorMixin {
         } else {
             original.call(instance, guiPipeline, location, x, y, width, height);
         }
-        /*if (!HotbarStateTracker.isHotbarActive()) {
-            switch (AutoHideHotbarConfig.hotbarInactivityMode) {
-                case AutoHideHotbarConfig.ElementInactivityMode.OPACITY -> {
-                    if (List.of(HOTBAR_SPRITE, HOTBAR_OFFHAND_LEFT_SPRITE, HOTBAR_OFFHAND_RIGHT_SPRITE).contains(location)) {
-                        instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarBackgroundOpacity));
-                        return;
-                    } else if (location == HOTBAR_SELECTION_SPRITE) {
-                        instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarSelectionOpacity));
-                        return;
-                    }
-                }
-                case AutoHideHotbarConfig.ElementInactivityMode.HIDE -> {
-                    return;
-                }
-            }
-        }
-        if (AutoHideHotbarConfig.hotbarInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.OPACITY) {
-            if (List.of(HOTBAR_SPRITE, HOTBAR_OFFHAND_LEFT_SPRITE, HOTBAR_OFFHAND_RIGHT_SPRITE).contains(location)) {
-                instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarBackgroundOpacity));
-                return;
-            } else if (location == HOTBAR_SELECTION_SPRITE) {
-                instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarSelectionOpacity));
-                return;
-            }
-        }
-        original.call(instance, guiPipeline, location, x, y, width, height);*/
     }
 
     // Apply opacity to or hide armor
     @WrapOperation(method = "extractArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onExtractArmor(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
         MixinHelpers.renderWithVisibility(StatChangeTracker.isArmorActive(), AutoHideHotbarConfig.armorInactivityMode, AutoHideHotbarConfig.hotbarStatsOpacity, instance, guiPipeline, location, x, y, width, height, original);
-        /*if (!StatChangeTracker.isArmorActive()) {
-            switch (AutoHideHotbarConfig.armorInactivityMode) {
-                case AutoHideHotbarConfig.ElementInactivityMode.OPACITY -> {
-                    instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-                    return;
-                }
-                case AutoHideHotbarConfig.ElementInactivityMode.HIDE -> {
-                    return;
-                }
-            }
-        }
-        if (AutoHideHotbarConfig.armorInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.OPACITY) {
-            instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-        } else {
-            original.call(instance, guiPipeline, location, x, y, width, height);
-        }*/
     }
 
     // Apply opacity to or hide health
     @WrapOperation(method = "extractHeart", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onExtractHeart(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
         MixinHelpers.renderWithVisibility(StatChangeTracker.isHealthActive(), AutoHideHotbarConfig.healthInactivityMode, AutoHideHotbarConfig.hotbarStatsOpacity, instance, guiPipeline, location, x, y, width, height, original);
-        /*if (!StatChangeTracker.isHealthActive()) {
-            switch (AutoHideHotbarConfig.healthInactivityMode) {
-                case AutoHideHotbarConfig.ElementInactivityMode.OPACITY -> {
-                    instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-                    return;
-                }
-                case AutoHideHotbarConfig.ElementInactivityMode.HIDE -> {
-                    return;
-                }
-            }
-        }
-        if (AutoHideHotbarConfig.healthInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.OPACITY) {
-            instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-        } else {
-            original.call(instance, guiPipeline, location, x, y, width, height);
-        }*/
     }
 
     // Apply opacity to or hide air bubbles
@@ -173,43 +117,11 @@ public abstract class HudExtractorMixin {
     @WrapOperation(method = "extractFood", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onExtractFood(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
         MixinHelpers.renderWithVisibility(StatChangeTracker.isHungerActive(), AutoHideHotbarConfig.hungerInactivityMode, AutoHideHotbarConfig.hotbarStatsOpacity, instance, guiPipeline, location, x, y, width, height, original);
-        /*if (!StatChangeTracker.isHungerActive()) {
-            switch (AutoHideHotbarConfig.hungerInactivityMode) {
-                case AutoHideHotbarConfig.ElementInactivityMode.OPACITY -> {
-                    instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-                    return;
-                }
-                case AutoHideHotbarConfig.ElementInactivityMode.HIDE -> {
-                    return;
-                }
-            }
-        }
-        if (AutoHideHotbarConfig.hungerInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.OPACITY) {
-            instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-        } else {
-            original.call(instance, guiPipeline, location, x, y, width, height);
-        }*/
     }
 
     // Apply opacity to or hide vehicle health
     @WrapOperation(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onExtractVehicleHealth(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
         MixinHelpers.renderWithVisibility(StatChangeTracker.isVehicleHealthActive(), AutoHideHotbarConfig.healthInactivityMode, AutoHideHotbarConfig.hotbarStatsOpacity, instance, guiPipeline, location, x, y, width, height, original);
-        /*if (!StatChangeTracker.isVehicleHealthActive()) {
-            switch (AutoHideHotbarConfig.healthInactivityMode) {
-                case AutoHideHotbarConfig.ElementInactivityMode.OPACITY -> {
-                    instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-                    return;
-                }
-                case AutoHideHotbarConfig.ElementInactivityMode.HIDE -> {
-                    return;
-                }
-            }
-        }
-        if (AutoHideHotbarConfig.healthInactivityMode != AutoHideHotbarConfig.ElementInactivityMode.OPACITY) {
-            instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-        } else {
-            original.call(instance, guiPipeline, location, x, y, width, height);
-        }*/
     }
 }
