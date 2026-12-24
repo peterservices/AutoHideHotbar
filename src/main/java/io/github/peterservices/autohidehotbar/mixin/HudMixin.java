@@ -101,16 +101,7 @@ public abstract class HudMixin {
     // Apply opacity to or hide air bubbles
     @WrapOperation(method = "extractAirBubbles", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void onExtractAirBubbles(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
-        switch (AutoHideHotbarConfig.airSupplyDisplayMode) {
-            case AutoHideHotbarConfig.AirSupplyDisplayMode.OPACITY -> {
-                instance.blitSprite(guiPipeline, location, x, y, width, height, ARGB.white(AutoHideHotbarConfig.hotbarStatsOpacity));
-                return;
-            }
-            case AutoHideHotbarConfig.AirSupplyDisplayMode.HIDE -> {
-                return;
-            }
-        }
-        original.call(instance, guiPipeline, location, x, y, width, height);
+        MixinHelpers.renderWithVisibility(true, AutoHideHotbarConfig.airSupplyDisplayMode.toElementInactivityMode(), AutoHideHotbarConfig.hotbarStatsOpacity, instance, guiPipeline, location, x, y, width, height, original);
     }
 
     // Apply opacity to or hide hunger
