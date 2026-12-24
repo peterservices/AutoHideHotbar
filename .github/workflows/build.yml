@@ -34,16 +34,17 @@ jobs:
       - name: Append -dev to end of artifact names
         run: |
           shopt -s extglob nullglob
+          mkdir jars
 
           for file in build/libs/*/!(*-@(raw|sources|dev)).jar; do
-            base="${file%.jar}"
-            mv "$file" "${base}-dev.jar"
+            filename=$(basename "$file" .jar)
+            mv "$file" "jars/${filename}-dev.jar"
           done
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          path: build/libs/*/*-dev.jar
+          path: jars/*-dev.jar
           if-no-files-found: error
 
   release:
