@@ -20,7 +20,15 @@ public class AutoHideHotbarConfig extends MidnightConfig {
     }
 
     public enum AirSupplyDisplayMode {
-        SHOW, OPACITY, HIDE
+        SHOW, OPACITY, HIDE;
+
+        public ElementInactivityMode toElementInactivityMode() {
+            return switch (this) {
+                case SHOW -> ElementInactivityMode.NOTHING;
+                case OPACITY -> ElementInactivityMode.OPACITY;
+                case HIDE -> ElementInactivityMode.HIDE;
+            };
+        }
     }
 
     public enum ElementActivityTrigger {
