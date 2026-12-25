@@ -4,20 +4,23 @@ on:
   release:
     types: [published]
 
-permissions:
-  contents: read
-
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft-version: ["26.1.2", "26.2", "26.3", "26.4.1"]
     steps:
       - name: Download release
         uses: robinraju/release-downloader@v1
         with:
           tag: ${{ github.event.release.tag_name }}
-          fileName: '*.jar'
+          fileName: '*+${{ matrix.minecraft-version }}.jar'
         
-      - name: Publish Fabric mod to Modrinth and CurseForge
+      - name: Publish Fabric ${{ matrix.minecraft-version }} mod to Modrinth and CurseForge
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           modrinth-id: B49AL3Br
@@ -30,12 +33,12 @@ jobs:
             fabric
           environment: client
 
-          version: ${{ github.event.release.tag_name }}-fabric
+          version: ${{ github.event.release.tag_name }}+${{ matrix.minecraft-version }}-fabric
 
           files: |
-            autohidehotbar-fabric-*.jar
+            autohidehotbar-fabric-*+${{ matrix.minecraft-version }}.jar
 
-      - name: Publish NeoForge mod to Modrinth and CurseForge
+      - name: Publish NeoForge ${{ matrix.minecraft-version }} mod to Modrinth and CurseForge
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           modrinth-id: B49AL3Br
@@ -48,7 +51,7 @@ jobs:
             neoforge
           environment: client
 
-          version: ${{ github.event.release.tag_name }}-neoforge
+          version: ${{ github.event.release.tag_name }}+${{ matrix.minecraft-version }}-neoforge
 
           files: |
-            autohidehotbar-neoforge-*.jar
+            autohidehotbar-neoforge-*+${{ matrix.minecraft-version }}.jar
