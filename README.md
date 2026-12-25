@@ -25,7 +25,7 @@ Automatically dims or hides Minecraft's HUD when not in use to protect OLED disp
   * Configure timings for how long UI elements are considered active
   * Configure the percentage of health or hunger that should activate their respective HUD elements
   * Configure if health or hunger should **only** show when below the specified percentage, and not when it changes
-  * GUI configuration via MidnightLib (bundled with mod)
+  * GUI configuration via [MidnightLib](https://modrinth.com/mod/midnightlib) (bundled with mod)
 
 ### **Download**
 Available on [Modrinth](https://modrinth.com/project/autohidehotbar), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/auto-hide-hotbar), and [GitHub Releases](https://github.com/peterservices/AutoHideHotbar/releases).
